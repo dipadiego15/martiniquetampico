@@ -1,0 +1,59 @@
+/* ==========================================================
+   Martinique · Design tokens
+   Línea de diseño basada en las campañas de la marca:
+   nude cálido, negro, mocha, caramelo, vino, oliva y oro.
+   ========================================================== */
+:root {
+  /* Neutros */
+  --ivory: #fbf7f2;
+  --cream: #f4ece3;
+  --nude: #ead9ca;
+  --sand: #d8c0ac;
+  --taupe: #a8907d;
+  --noir: #141110;
+  --ink: #1f1915;
+  --ink-soft: #5b4d43;
+
+  /* Marca */
+  --mocha: #886549;
+  --caramel: #b68951;
+  --cocoa: #4a2f22;
+  --wine: #5e1a26;
+  --wine-deep: #3d0f17;
+  --olive: #4b4a2c;
+  --gold: #c9a45c;
+  --gold-light: #e8cf98;
+  --whatsapp: #25d366;
+
+  /* Tipografía */
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost Variable', 'Jost', 'Futura', system-ui, sans-serif;
+  --font-script: 'Pinyon Script', cursive;
+
+  --fs-hero: clamp(3.1rem, 2rem + 6vw, 7.6rem);
+  --fs-h2: clamp(2.3rem, 1.6rem + 3.2vw, 4.4rem);
+  --fs-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem);
+  --fs-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.72rem;
+
+  /* Espaciado y layout */
+  --container: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-y: clamp(5rem, 10vw, 9rem);
+  --radius-sm: 6px;
+  --radius: 14px;
+  --radius-lg: 28px;
+  --radius-arch: 999px 999px 18px 18px;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Sombras */
+  --shadow-soft: 0 20px 50px -24px rgba(58, 36, 24, 0.35);
+  --shadow-lift: 0 30px 70px -30px rgba(31, 20, 14, 0.55);
+
+  --header-h: 76px;
+}

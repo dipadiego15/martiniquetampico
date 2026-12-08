@@ -1,0 +1,51 @@
+.heading {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 46rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+.title {
+  font-size: var(--fs-h2);
+  position: relative;
+}
+
+.script {
+  display: block;
+  font-size: 0.62em;
+  line-height: 1;
+  margin-top: -0.05em;
+  color: var(--caramel);
+  transform: rotate(-3deg);
+  transform-origin: left;
+}
+
+.center .script {
+  transform-origin: center;
+}
+
+.text {
+  font-size: var(--fs-lead);
+  color: var(--ink-soft);
+  font-weight: 300;
+  max-width: 38rem;
+}
+
+.light .title {
+  color: var(--ivory);
+}
+.light .text {
+  color: rgba(251, 247, 242, 0.75);
+}
+.light :global(.eyebrow) {
+  color: var(--gold-light);
+}
+.light .script {
+  color: var(--gold-light);
+}

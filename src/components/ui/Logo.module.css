@@ -1,0 +1,10 @@
+.logo {
+  width: auto;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.light {
+  filter: invert(1) sepia(0.15) brightness(1.05);
+}

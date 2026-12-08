@@ -1,0 +1,55 @@
+.marquee {
+  overflow: hidden;
+  padding-block: 1.15rem;
+  user-select: none;
+}
+
+.dark {
+  background: var(--noir);
+  color: var(--nude);
+}
+
+.wine {
+  background: var(--wine);
+  color: var(--gold-light);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 38s linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.row {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.star {
+  color: var(--gold);
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

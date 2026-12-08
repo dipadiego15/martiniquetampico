@@ -1,0 +1,146 @@
+.section {
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.copy {
+  display: grid;
+  gap: 1.4rem;
+  justify-items: start;
+}
+
+.eyebrow {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.title {
+  font-size: var(--fs-h2);
+}
+
+.title em {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: 1.1em;
+}
+
+.text {
+  max-width: 30rem;
+  font-weight: 300;
+  font-size: var(--fs-lead);
+  opacity: 0.85;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 10px;
+  background: var(--ivory);
+  color: var(--noir);
+  text-align: left;
+  transition:
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
+}
+
+.chip:hover,
+.chipActive {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.45);
+}
+
+.chipActive {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.chipColor {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.chipLabel {
+  display: grid;
+  line-height: 1.2;
+}
+
+.chipLabel strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.chipLabel small {
+  font-size: 0.72rem;
+  color: var(--taupe);
+}
+
+.cardWrap {
+  display: grid;
+  place-items: center;
+  min-height: 520px;
+}
+
+.card {
+  grid-area: 1 / 1;
+  margin: 0;
+  width: min(100%, 380px);
+  padding: 0.85rem 0.85rem 0;
+  background: #fff;
+  color: var(--noir);
+  box-shadow: var(--shadow-lift);
+}
+
+.card img {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.card figcaption {
+  display: grid;
+  padding: 1rem 0.25rem 1.25rem;
+  line-height: 1.25;
+}
+
+.card figcaption strong {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.card figcaption span {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .cardWrap {
+    min-height: 0;
+  }
+  .card {
+    width: min(85%, 340px);
+  }
+}
