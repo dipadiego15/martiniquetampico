@@ -1,13 +1,11 @@
 import { useEffect } from 'react';
+import { setScrollLocked } from '@/lib/smoothScroll';
 
-/** Bloquea el scroll del body mientras `locked` sea true (menús, lightbox). */
+/** Bloquea el scroll mientras `locked` sea true (menú, lightbox). */
 export function useLockBody(locked) {
   useEffect(() => {
     if (!locked) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
+    setScrollLocked(true);
+    return () => setScrollLocked(false);
   }, [locked]);
 }

@@ -4,9 +4,9 @@ import { whatsappUrl } from '@/lib/whatsapp';
 import { useStoreStatus } from '@/hooks/useStoreStatus';
 import Button from '@/components/ui/Button';
 import Reveal from '@/components/ui/Reveal';
-import SectionHeading from '@/components/ui/SectionHeading';
+import SectionLabel from '@/components/ui/SectionLabel';
 import StatusPill from '@/components/ui/StatusPill';
-import { ArrowIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '@/components/ui/Icons';
+import { PinIcon, WhatsAppIcon } from '@/components/ui/Icons';
 import styles from './Visit.module.css';
 
 export default function Visit() {
@@ -15,80 +15,84 @@ export default function Visit() {
 
   return (
     <section id="visitanos" className={`section ${styles.section}`}>
-      <div className="container">
-        <SectionHeading
-          eyebrow="Visítanos"
-          title="Te esperamos en"
-          script="Plaza Herradura"
-          text="Ven a probarte tus favoritos. Si no puedes venir, te atendemos por WhatsApp y enviamos a todo México."
-        />
-
-        <div className={styles.grid}>
-          <Reveal className={styles.card} from="left">
-            <div className={styles.block}>
-              <span className={styles.label}>
-                <PinIcon width={16} height={16} /> Dirección
-              </span>
-              <address>
-                <strong>{SITE.address.place}</strong>
-                <br />
-                {SITE.address.street}
-                <br />
-                {SITE.address.area}, {SITE.address.zip} · {SITE.address.city}
-              </address>
-            </div>
-
-            <div className={styles.block}>
-              <div className={styles.hoursHead}>
-                <span className={styles.label}>Horario</span>
-                <StatusPill />
-              </div>
-              <ul className={styles.hours}>
-                {SITE.hours.map((h) => (
-                  <li key={h.day} className={h.day === status.today ? styles.today : undefined}>
-                    <span>
-                      {h.label}
-                      {h.day === status.today && <em> · hoy</em>}
-                    </span>
-                    <span>
-                      {formatHour(h.open)} – {formatHour(h.close)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className={styles.block}>
-              <span className={styles.label}>
-                <PhoneIcon width={16} height={16} /> Teléfono
-              </span>
-              <a href={`tel:${SITE.phone.tel}`} className={styles.phone}>
-                {SITE.phone.display}
-              </a>
-            </div>
-
-            <div className={styles.actions}>
-              <Button href={whatsappUrl()} external variant="whatsapp" icon={<WhatsAppIcon width={18} height={18} />}>
-                WhatsApp
-              </Button>
-              <Button href={SITE.maps.directions} external variant="outline" icon={<ArrowIcon width={18} height={18} />}>
-                Cómo llegar
-              </Button>
-            </div>
-            <a href={SITE.maps.waze} target="_blank" rel="noopener noreferrer" className={styles.waze}>
-              Abrir en Waze →
-            </a>
-          </Reveal>
-
-          <Reveal className={styles.map} from="right" delay={0.1}>
+      <div className={`container ${styles.grid}`}>
+        <Reveal className={styles.mapWrap} from="scale">
+          <div className={styles.map}>
             <iframe
               title="Mapa de Martinique Boutique en Plaza Herradura, Tampico"
               src={mapSrc}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
             />
+          </div>
+          <span className={styles.mapTag}>
+            <PinIcon width={14} height={14} /> {SITE.address.place}
+          </span>
+        </Reveal>
+
+        <div className={styles.info}>
+          <SectionLabel index="07">Visítanos</SectionLabel>
+          <Reveal as="h2" className={styles.title}>
+            Te esperamos en
+            <br />
+            <b>{SITE.address.place}</b>
           </Reveal>
+
+          <dl className={styles.table}>
+            <div className={styles.row}>
+              <dt>Dirección</dt>
+              <dd>
+                {SITE.address.street}
+                <br />
+                {SITE.address.area}
+                <br />
+                {SITE.address.zip} {SITE.address.city}
+              </dd>
+            </div>
+            <div className={styles.row}>
+              <dt>
+                Horario
+                <span className={styles.pill}>
+                  <StatusPill compact />
+                </span>
+              </dt>
+              <dd>
+                <ul className={styles.hours}>
+                  {SITE.hours.map((h) => (
+                    <li key={h.day} className={h.day === status.today ? styles.today : undefined}>
+                      <span>
+                        {h.label}
+                        {h.day === status.today && <em> hoy</em>}
+                      </span>
+                      <span>
+                        {formatHour(h.open)} – {formatHour(h.close)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+            <div className={styles.row}>
+              <dt>Contacto</dt>
+              <dd>
+                <a href={`tel:${SITE.phone.tel}`} className={styles.phone}>
+                  {SITE.phone.display}
+                </a>
+              </dd>
+            </div>
+          </dl>
+
+          <div className={styles.actions}>
+            <Button href={SITE.maps.directions} external icon={<PinIcon width={16} height={16} />}>
+              Cómo llegar
+            </Button>
+            <Button href={whatsappUrl()} external variant="outline" icon={<WhatsAppIcon width={16} height={16} />}>
+              WhatsApp
+            </Button>
+            <a href={SITE.maps.waze} target="_blank" rel="noopener noreferrer" className={styles.waze}>
+              Abrir en Waze ↗
+            </a>
+          </div>
         </div>
       </div>
     </section>

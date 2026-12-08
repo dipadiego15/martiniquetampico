@@ -1,59 +1,46 @@
 /* ==========================================================
    Martinique · Design tokens
-   Línea de diseño basada en las campañas de la marca:
-   nude cálido, negro, mocha, caramelo, vino, oliva y oro.
+   Línea editorial: hueso / lino / espresso + vino y latón.
+   Tipografía: Manrope (light/bold, tracking cerrado) + Fraunces itálica.
    ========================================================== */
 :root {
   /* Neutros */
-  --ivory: #fbf7f2;
-  --cream: #f4ece3;
-  --nude: #ead9ca;
-  --sand: #d8c0ac;
-  --taupe: #a8907d;
-  --noir: #141110;
-  --ink: #1f1915;
-  --ink-soft: #5b4d43;
+  --bone: #f4efe8;
+  --linen: #ebe3d8;
+  --sand: #d9cbb9;
+  --muted: #7d7066;
+  --ink: #1b1512;
+  --espresso: #241b17;
+  --espresso-2: #2f2520;
 
-  /* Marca */
+  /* Acentos de marca */
+  --wine: #7b2333;
+  --wine-light: #b0566a;
+  --brass: #b08a5b;
   --mocha: #886549;
-  --caramel: #b68951;
-  --cocoa: #4a2f22;
-  --wine: #5e1a26;
-  --wine-deep: #3d0f17;
-  --olive: #4b4a2c;
-  --gold: #c9a45c;
-  --gold-light: #e8cf98;
   --whatsapp: #25d366;
 
   /* Tipografía */
-  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Jost Variable', 'Jost', 'Futura', system-ui, sans-serif;
-  --font-script: 'Pinyon Script', cursive;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces Variable', 'Fraunces', 'Times New Roman', serif;
 
-  --fs-hero: clamp(3.1rem, 2rem + 6vw, 7.6rem);
-  --fs-h2: clamp(2.3rem, 1.6rem + 3.2vw, 4.4rem);
-  --fs-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem);
-  --fs-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
-  --fs-body: 1rem;
-  --fs-small: 0.875rem;
-  --fs-eyebrow: 0.72rem;
+  --fs-xs: 0.72rem;
+  --fs-sm: 0.875rem;
+  --fs-base: clamp(1rem, 0.95rem + 0.2vw, 1.1rem);
+  --fs-lg: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+  --fs-xl: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+  --fs-2xl: clamp(2.6rem, 1.5rem + 4.6vw, 6.2rem);
+  --fs-hero: clamp(3.3rem, 0.8rem + 10.5vw, 12.5rem);
 
-  /* Espaciado y layout */
-  --container: 1280px;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-y: clamp(5rem, 10vw, 9rem);
-  --radius-sm: 6px;
-  --radius: 14px;
-  --radius-lg: 28px;
-  --radius-arch: 999px 999px 18px 18px;
+  /* Layout */
+  --max: 1440px;
+  --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
+  --section-y: clamp(5rem, 3rem + 7vw, 9.5rem);
+  --radius: 18px;
+  --radius-lg: 32px;
+  --header-h: 76px;
 
   /* Movimiento */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-
-  /* Sombras */
-  --shadow-soft: 0 20px 50px -24px rgba(58, 36, 24, 0.35);
-  --shadow-lift: 0 30px 70px -30px rgba(31, 20, 14, 0.55);
-
-  --header-h: 76px;
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
 }

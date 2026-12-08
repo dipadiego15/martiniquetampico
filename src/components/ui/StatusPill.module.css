@@ -1,37 +1,40 @@
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 1rem 0.45rem 0.8rem;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.65rem;
   border-radius: 999px;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  backdrop-filter: blur(8px);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .light {
-  background: rgba(251, 247, 242, 0.7);
-  border: 1px solid rgba(136, 101, 73, 0.2);
+  border: 1px solid rgba(27, 21, 18, 0.14);
+  background: rgba(244, 239, 232, 0.7);
 }
 
 .dark {
-  background: rgba(251, 247, 242, 0.08);
-  border: 1px solid rgba(251, 247, 242, 0.18);
-  color: var(--ivory);
+  border: 1px solid rgba(244, 239, 232, 0.2);
+  color: var(--bone);
 }
 
 .pill strong {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .detail {
-  opacity: 0.75;
+  color: var(--muted);
+}
+
+.dark .detail {
+  color: rgba(244, 239, 232, 0.6);
 }
 
 .dot {
   position: relative;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #c0392b;
 }
@@ -49,9 +52,13 @@
   animation: ping 1.8s var(--ease-out) infinite;
 }
 
+.compact .detail {
+  display: none;
+}
+
 @keyframes ping {
   to {
-    transform: scale(2.8);
+    transform: scale(2.6);
     opacity: 0;
   }
 }

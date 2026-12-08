@@ -2,10 +2,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MotionConfig } from 'motion/react';
 
-import '@fontsource-variable/cormorant-garamond';
-import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-import '@fontsource-variable/jost';
-import '@fontsource/pinyon-script';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import 'lenis/dist/lenis.css';
 import './styles/global.css';
 
 import App from './App';

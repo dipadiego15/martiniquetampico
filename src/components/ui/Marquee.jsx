@@ -1,22 +1,21 @@
-import { SparkleIcon } from './Icons';
 import styles from './Marquee.module.css';
 
-/** Cinta de texto infinita. */
-export default function Marquee({ items, tone = 'dark', reverse = false }) {
+/** Cinta infinita: alterna palabras en bold y light separadas por una estrella. */
+export default function Marquee({ items, variant = 'dark', size = 'md', reverse = false, speed = 40 }) {
   const row = (
     <div className={styles.row} aria-hidden="true">
-      {items.map((item) => (
+      {items.map((item, i) => (
         <span key={item} className={styles.item}>
-          {item}
-          <SparkleIcon width={14} height={14} className={styles.star} />
+          <span className={i % 2 === 0 ? styles.bold : styles.light}>{item}</span>
+          <span className={styles.star}>✦</span>
         </span>
       ))}
     </div>
   );
   return (
-    <div className={`${styles.marquee} ${styles[tone]}`}>
-      <p className="sr-only">{items.join(' · ')}</p>
-      <div className={`${styles.track} ${reverse ? styles.reverse : ''}`}>
+    <div className={`${styles.marquee} ${styles[variant]} ${styles[size]}`}>
+      <p className="sr-only">{items.join(', ')}</p>
+      <div className={`${styles.track} ${reverse ? styles.reverse : ''}`} style={{ animationDuration: `${speed}s` }}>
         {row}
         {row}
       </div>

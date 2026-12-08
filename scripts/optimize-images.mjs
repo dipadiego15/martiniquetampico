@@ -3,6 +3,9 @@
  * en /src/assets/images (WebP). Además de convertir, recorta piezas de los
  * collages (texturas, accesorios, prendas) para obtener imágenes nuevas.
  *
+ * Mejora de calidad: reducción de ruido JPEG (mediana), escalado 2x con
+ * Lanczos3, máscara de enfoque y un ligero ajuste de contraste/color.
+ *
  * Uso: npm run images
  */
 import sharp from 'sharp';
@@ -162,6 +165,26 @@ async function cleanBackground(image, bg = [246, 241, 235]) {
   return sharp(data, { raw: { width, height, channels: 3 } });
 }
 
+/** Ancho máximo de salida (px). */
+const MAX_WIDTH = 1600;
+
+/**
+ * Mejora de calidad en dos pasos (cada paso se materializa para respetar el orden):
+ * 1) mediana 3x3 para limpiar artefactos de compresión,
+ * 2) escalado 2x Lanczos3 + enfoque + contraste suave.
+ */
+async function enhance(image) {
+  const denoised = await image.median(3).png().toBuffer();
+  const { width } = await sharp(denoised).metadata();
+  const target = Math.min(width * 2, MAX_WIDTH);
+  return sharp(denoised)
+    .resize({ width: target, kernel: 'lanczos3' })
+    .sharpen({ sigma: 1.2, m1: 0.6, m2: 2.4, x1: 2, y2: 12, y3: 20 })
+    .modulate({ saturation: 1.04 })
+    .linear(1.04, -4)
+    .webp({ quality: 88, effort: 6, smartSubsample: true });
+}
+
 async function processImages() {
   await mkdir(OUT_DIR, { recursive: true });
   const files = await readdir(SRC_DIR);
@@ -180,10 +203,8 @@ async function processImages() {
         img = img.extract({ left, top, width, height });
       }
       if (clean) img = await cleanBackground(img);
-      await img
-        .resize({ width: 1200, withoutEnlargement: true })
-        .webp({ quality: 84, effort: 6 })
-        .toFile(path.join(OUT_DIR, `${out}.webp`));
+      const pipeline = await enhance(img);
+      await pipeline.toFile(path.join(OUT_DIR, `${out}.webp`));
       count++;
     }
   }
@@ -198,16 +219,18 @@ async function processLogo() {
   const cropped = sharp(input).extract({ left: 20, top: 175, width: 400, height: 110 });
   const { data, info } = await cropped
     .clone()
-    .resize({ width: 1200 })
     .greyscale()
+    .resize({ width: 1600, kernel: 'lanczos3' })
+    .blur(1.1)
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  // Luminancia -> alfa: el negro queda opaco y el blanco transparente.
+  // Luminancia -> alfa con curva de contraste: bordes nítidos tras el escalado.
   const rgba = Buffer.alloc(info.width * info.height * 4);
   for (let i = 0; i < info.width * info.height; i++) {
-    const alpha = 255 - data[i];
-    rgba[i * 4 + 3] = alpha < 25 ? 0 : Math.min(255, Math.round(alpha * 1.15));
+    const ink = (255 - data[i]) / 255; // 0 = papel, 1 = tinta
+    const t = Math.min(1, Math.max(0, (ink - 0.32) / 0.3)); // umbral suave
+    rgba[i * 4 + 3] = Math.round(t * t * (3 - 2 * t) * 255); // smoothstep
   }
   await sharp(rgba, { raw: { width: info.width, height: info.height, channels: 4 } })
     .trim()

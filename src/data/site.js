@@ -44,7 +44,11 @@ export const SITE = {
     },
   },
 
-  rating: { value: 4.3, count: 8 },
+  rating: {
+    value: 4.3,
+    count: 8,
+    url: 'https://www.google.com/maps/search/?api=1&query=Boutique+Martinique+Tampico+Plaza+Herradura',
+  },
 
   /** Zona horaria de Tampico (hora del centro, sin horario de verano). */
   timeZone: 'America/Monterrey',
@@ -64,9 +68,11 @@ export const SITE = {
 };
 
 export const NAV_LINKS = [
+  { href: '#nosotras', label: 'Nosotras' },
+  { href: '#lookbook', label: 'Lookbook' },
   { href: '#colecciones', label: 'Colecciones' },
-  { href: '#looks', label: 'Arma tu look' },
+  { href: '#arma-tu-look', label: 'Arma tu look' },
   { href: '#holiday', label: 'Holiday' },
-  { href: '#bolsas', label: 'Bolsas' },
+  { href: '#galeria', label: 'Galería' },
   { href: '#visitanos', label: 'Visítanos' },
 ];

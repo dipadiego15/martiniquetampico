@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { LOOKS } from '@/data/catalog';
-import { img } from '@/data/images';
 import { lookMessage, whatsappUrl } from '@/lib/whatsapp';
 import Button from '@/components/ui/Button';
-import SectionHeading from '@/components/ui/SectionHeading';
+import Photo from '@/components/ui/Photo';
+import SectionLabel from '@/components/ui/SectionLabel';
 import { WhatsAppIcon } from '@/components/ui/Icons';
 import styles from './LookBuilder.module.css';
 
@@ -15,98 +15,99 @@ export default function LookBuilder() {
   const look = LOOKS[index];
 
   return (
-    <motion.section
-      id="looks"
-      className={`section ${styles.section}`}
-      animate={{ backgroundColor: look.accent }}
-      transition={{ duration: 0.9, ease }}
-    >
+    <section id="arma-tu-look" className={`section ${styles.section}`}>
       <div className="container">
-        <SectionHeading
-          tone="light"
-          eyebrow="Outfit builder"
-          title="Arma tu look"
-          script="pieza por pieza"
-          text="Elige un mood y descubre cómo combinarlo. Te lo apartamos por WhatsApp en tu talla."
-        />
+        <div className={styles.panel}>
+          <header className={styles.head}>
+            <div className={styles.headText}>
+              <SectionLabel index="04">Outfit builder</SectionLabel>
+              <h2 className={styles.title}>
+                Arma tu <b>look</b>
+              </h2>
+            </div>
+            <div className={styles.tabs} role="tablist" aria-label="Looks">
+              {LOOKS.map((l, i) => (
+                <button
+                  key={l.id}
+                  role="tab"
+                  aria-selected={i === index}
+                  className={`${styles.tab} ${i === index ? styles.tabActive : ''}`}
+                  onClick={() => setIndex(i)}
+                >
+                  {i === index && <motion.span layoutId="builder-pill" className={styles.pill} transition={{ duration: 0.45, ease }} />}
+                  <span className={styles.tabLabel}>{l.name}</span>
+                </button>
+              ))}
+            </div>
+          </header>
 
-        <div className={styles.tabs} role="tablist" aria-label="Looks">
-          {LOOKS.map((l, i) => (
-            <button
-              key={l.id}
-              role="tab"
-              aria-selected={i === index}
-              className={`${styles.tab} ${i === index ? styles.tabActive : ''}`}
-              onClick={() => setIndex(i)}
-            >
-              {i === index && <motion.span layoutId="look-pill" className={styles.pill} transition={{ duration: 0.5, ease }} />}
-              <span className={styles.tabLabel}>{l.name}</span>
-            </button>
-          ))}
-        </div>
+          <div className={styles.body}>
+            <div className={styles.heroWrap}>
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.div
+                  key={look.hero}
+                  className={styles.hero}
+                  initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+                  animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.8, ease }}
+                >
+                  <Photo name={look.hero} shape="arch" alt={`Look ${look.name}`} position="top" />
+                </motion.div>
+              </AnimatePresence>
+              <span className={styles.tag}>{look.tag}</span>
+            </div>
 
-        <div className={styles.stage}>
-          <div className={styles.heroWrap}>
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.img
-                key={look.hero}
-                src={img(look.hero)}
-                alt={`Look ${look.name}`}
-                className={styles.hero}
-                initial={{ opacity: 0, scale: 1.08, clipPath: 'inset(0 0 100% 0)' }}
-                animate={{ opacity: 1, scale: 1, clipPath: 'inset(0 0 0% 0)' }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.9, ease }}
-              />
-            </AnimatePresence>
-            <span className={styles.heroTag}>{look.mood}</span>
-          </div>
+            <div className={styles.side}>
+              <div className={styles.sideHead}>
+                <em className="serif">Combínalo con…</em>
+                <span className="label">0{look.pieces.length} piezas</span>
+              </div>
 
-          <div className={styles.details}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={look.id}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.5, ease }}
-                className={styles.copy}
-              >
-                <span className={styles.count}>
-                  Look 0{index + 1} / 0{LOOKS.length}
-                </span>
-                <h3 className={styles.name}>
-                  {look.name}
-                </h3>
-                <p className={styles.desc}>{look.description}</p>
-
-                <ul className={styles.pieces}>
+              <AnimatePresence mode="wait">
+                <motion.ul
+                  key={look.id}
+                  className={styles.pieces}
+                  initial="hidden"
+                  animate="show"
+                  exit="hidden"
+                  variants={{ show: { transition: { staggerChildren: 0.06 } } }}
+                >
                   {look.pieces.map((p, i) => (
                     <motion.li
                       key={p.image}
-                      initial={{ opacity: 0, y: 20, rotate: i % 2 ? 3 : -3 }}
-                      animate={{ opacity: 1, y: 0, rotate: 0 }}
-                      transition={{ delay: 0.15 + i * 0.08, duration: 0.6, ease }}
+                      className={styles.piece}
+                      variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
+                      transition={{ duration: 0.45, ease }}
                     >
-                      <img src={img(p.image)} alt={p.name} loading="lazy" />
-                      <span>{p.name}</span>
+                      <span className={styles.pieceImg}>
+                        <Photo name={p.image} alt={p.name} position="top" />
+                      </span>
+                      <span className={styles.pieceText}>
+                        <strong>{p.name}</strong>
+                        <small>{p.detail}</small>
+                      </span>
+                      <span className={styles.pieceNum}>0{i + 1}</span>
                     </motion.li>
                   ))}
-                </ul>
-              </motion.div>
-            </AnimatePresence>
+                </motion.ul>
+              </AnimatePresence>
 
-            <Button
-              href={whatsappUrl(lookMessage(look.name))}
-              external
-              variant="light"
-              icon={<WhatsAppIcon width={18} height={18} />}
-            >
-              Pedir este look
-            </Button>
+              <div className={styles.footer}>
+                <p>Precios, tallas y disponibilidad por WhatsApp. Envíos a todo México.</p>
+                <Button
+                  href={whatsappUrl(lookMessage(look.name))}
+                  external
+                  variant="wine"
+                  icon={<WhatsAppIcon width={16} height={16} />}
+                >
+                  Pedir este look
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

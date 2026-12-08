@@ -41,14 +41,14 @@ La configuración está en [`wrangler.jsonc`](wrangler.jsonc): sirve la carpeta 
 │   ├── assets/images/      Imágenes optimizadas (generadas)
 │   ├── components/
 │   │   ├── layout/         Header y Footer
-│   │   └── ui/             Componentes reutilizables (Button, Reveal, Lightbox, etc.)
+│   │   └── ui/             Componentes reutilizables (Button, Photo, Marquee, Lightbox, etc.)
 │   ├── data/
 │   │   ├── site.js         ← Info del negocio: teléfono, horarios, dirección, redes
-│   │   ├── catalog.js      ← Contenido: colecciones, looks, paleta, galería, reseñas
+│   │   ├── catalog.js      ← Contenido: manifiesto, lookbook, colecciones, looks, galería, reseñas
 │   │   └── images.js       Mapa de imágenes por nombre
-│   ├── hooks/              Hooks (estado abierto/cerrado, scroll, bloqueo de scroll)
-│   ├── lib/                Utilidades (enlaces de WhatsApp, cálculo de horarios)
-│   ├── sections/           Secciones de la página (Hero, Looks, Holiday, Visítanos…)
+│   ├── hooks/              Hooks (estado abierto/cerrado, scroll, media queries)
+│   ├── lib/                Utilidades (WhatsApp, horarios, scroll suave con Lenis)
+│   ├── sections/           Secciones (Hero, Manifesto, Lookbook, Collections, LookBuilder, Holiday, Gallery, Reviews, Visit)
 │   ├── styles/             Tokens de diseño y estilos globales
 │   ├── App.jsx
 │   └── main.jsx
@@ -60,13 +60,19 @@ La configuración está en [`wrangler.jsonc`](wrangler.jsonc): sirve la carpeta 
 ## Editar contenido
 
 - **Teléfono, WhatsApp, horario, dirección, redes:** `src/data/site.js`
-- **Looks, colecciones, galería, reseñas:** `src/data/catalog.js`
+- **Manifiesto, lookbook, colecciones, looks, galería, reseñas:** `src/data/catalog.js`
 - **Colores y tipografías:** `src/styles/tokens.css`
 - **Agregar fotos nuevas:** colócalas en `assets/imágenes/`, añade una entrada en `JOBS` dentro de `scripts/optimize-images.mjs`, ejecuta `npm run images` y úsalas con `img('nombre')`.
 
 ## Línea de diseño
 
-Paleta tomada de las campañas de la marca: nude cálido, negro, **Mocha Brown `#886549`**, **Caramel Beige `#B68951`**, vino, oliva y acentos dorados. Tipografías: Cormorant Garamond (editorial), Jost (geométrica, en línea con el logo) y Pinyon Script (acentos).
+Estilo editorial inspirado en los sitios de referencia de AIXPRO: fondos hueso/lino, secciones en espresso, acentos **vino `#7B2333`** y **latón `#B08A5B`**. Tipografía **Manrope** (light con tracking cerrado + bold para énfasis) y **Fraunces** itálica para acentos.
+
+Estructura de la página: hero tipográfico con fotos entre las palabras → cinta → (01) manifiesto que se ilumina al hacer scroll + cifras → (02) lookbook horizontal fijo → (03) lista de colecciones con vista previa al cursor → (04) “Arma tu look” → (05) Holiday (sección oscura) → (06) galería tipo Instagram → reseñas → (07) Visítanos con mapa circular → footer “Hablemos”.
+
+## Calidad de imagen
+
+`npm run images` limpia artefactos de compresión (mediana), escala 2x con Lanczos3, aplica máscara de enfoque y un ajuste suave de contraste. En el sitio, el componente `Photo` añade un filtro de color y grano fino para unificar el look. Para una mejora aún mayor se pueden reemplazar los archivos de `assets/imágenes/` por versiones escaladas con IA (p. ej. Real-ESRGAN) o por las fotos originales en alta resolución y volver a correr el script.
 
 ---
 

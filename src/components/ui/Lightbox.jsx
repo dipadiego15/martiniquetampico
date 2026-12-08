@@ -65,7 +65,7 @@ export default function Lightbox({ items, index, onClose, onChange }) {
           >
             <img src={img(item.image)} alt={item.title} />
             <figcaption>
-              <span className="script">{item.title}</span>
+              <span className="serif">{item.title}</span>
               {item.caption}
             </figcaption>
           </motion.figure>

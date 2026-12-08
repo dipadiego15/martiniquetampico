@@ -79,3 +79,9 @@ export const ChevronIcon = (p) => (
     <path d="M9 6l6 6-6 6" />
   </svg>
 );
+
+export const ArrowUpRightIcon = (p) => (
+  <svg {...base} {...stroke} {...p}>
+    <path d="M7 17L17 7M8 7h9v9" />
+  </svg>
+);
