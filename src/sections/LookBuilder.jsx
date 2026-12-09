@@ -1,18 +1,30 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { LOOKS } from '@/data/catalog';
 import { lookMessage, whatsappUrl } from '@/lib/whatsapp';
 import Button from '@/components/ui/Button';
 import Photo from '@/components/ui/Photo';
 import SectionLabel from '@/components/ui/SectionLabel';
-import { WhatsAppIcon } from '@/components/ui/Icons';
+import { ChevronIcon, WhatsAppIcon } from '@/components/ui/Icons';
 import styles from './LookBuilder.module.css';
 
 const ease = [0.22, 1, 0.36, 1];
+const pad = (n) => String(n).padStart(2, '0');
 
 export default function LookBuilder() {
   const [index, setIndex] = useState(0);
+  const tabsRef = useRef(null);
   const look = LOOKS[index];
+
+  const go = (dir) => setIndex((i) => (i + dir + LOOKS.length) % LOOKS.length);
+
+  // Mantiene la pestaña activa centrada en la barra deslizable (móvil)
+  useEffect(() => {
+    const bar = tabsRef.current;
+    const tab = bar?.children[index];
+    if (!bar || !tab || bar.scrollWidth <= bar.clientWidth) return;
+    bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+  }, [index]);
 
   return (
     <section id="arma-tu-look" className={`section ${styles.section}`}>
@@ -25,7 +37,7 @@ export default function LookBuilder() {
                 Arma tu <b>look</b>
               </h2>
             </div>
-            <div className={styles.tabs} role="tablist" aria-label="Looks">
+            <div className={styles.tabs} role="tablist" aria-label="Looks" ref={tabsRef}>
               {LOOKS.map((l, i) => (
                 <button
                   key={l.id}
@@ -51,17 +63,37 @@ export default function LookBuilder() {
                   animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.8, ease }}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.25}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -60) go(1);
+                    else if (info.offset.x > 60) go(-1);
+                  }}
                 >
-                  <Photo name={look.hero} shape="arch" alt={`Look ${look.name}`} position="top" />
+                  <Photo name={look.hero} shape="arch" alt={`Look ${look.name}`} position="top" draggable={false} />
                 </motion.div>
               </AnimatePresence>
+
               <span className={styles.tag}>{look.tag}</span>
+              <span className={styles.counter}>
+                <b>{pad(index + 1)}</b> / {pad(LOOKS.length)}
+              </span>
+
+              <div className={styles.arrows}>
+                <button type="button" className={`${styles.arrow} ${styles.prev}`} onClick={() => go(-1)} aria-label="Look anterior">
+                  <ChevronIcon width={18} height={18} />
+                </button>
+                <button type="button" className={styles.arrow} onClick={() => go(1)} aria-label="Siguiente look">
+                  <ChevronIcon width={18} height={18} />
+                </button>
+              </div>
             </div>
 
             <div className={styles.side}>
               <div className={styles.sideHead}>
                 <em className="serif">Combínalo con…</em>
-                <span className="label">0{look.pieces.length} piezas</span>
+                <span className="label">{pad(look.pieces.length)} piezas</span>
               </div>
 
               <AnimatePresence mode="wait">
@@ -87,7 +119,7 @@ export default function LookBuilder() {
                         <strong>{p.name}</strong>
                         <small>{p.detail}</small>
                       </span>
-                      <span className={styles.pieceNum}>0{i + 1}</span>
+                      <span className={styles.pieceNum}>{pad(i + 1)}</span>
                     </motion.li>
                   ))}
                 </motion.ul>
